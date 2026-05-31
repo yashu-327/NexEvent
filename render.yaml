@@ -2,7 +2,7 @@ services:
   - type: web
     name: nexevents
     env: python
-    buildCommand: pip install -r requirements.txt && cd backend && python manage.py collectstatic --no-input && python manage.py migrate
+    buildCommand: "./backend/build.sh"
     startCommand: cd backend && gunicorn backend.wsgi:application
     envVars:
       - key: SECRET_KEY
